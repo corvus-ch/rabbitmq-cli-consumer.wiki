@@ -1,0 +1,4 @@
+[NOTE]
+====
+PR https://github.com/corvus-ch/rabbitmq-cli-consumer/issues/65[#65] requested to add support for FastCGI. This requires changes to the architecture and this page is designated as the working place for the design process. 
+====
