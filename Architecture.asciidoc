@@ -2,3 +2,40 @@
 ====
 PR https://github.com/corvus-ch/rabbitmq-cli-consumer/issues/65[#65] requested to add support for FastCGI. This requires changes to the architecture and this page is designated as the working place for the design process. 
 ====
+
+.Components
+
+Config::
++
+Collects configuration from different sources and makes them available to the other components.
++
+The sources with precedence will be:
++
+. command line options and arguments
+. environment variables
+. configuration file
+. defaults
+
+Logger::
++
+Provides logging services to all other components. It will be an implementation of https://github.com/go-logr/logr.
++
+By default, errors will be written to `STDERR` and informational stuff to `STDOUT` in the https://brandur.org/logfmt[logfmt] format.
++
+Other output locations (files) and formats (JSON) might be configurable.
+
+Consumer::
++
+Subscribes to a queue and passes received messages to a worker implementation. It also will handle message acknowledgement according to the workers return value.
+
+Worker::
++
+A worker takes care of processing a message. There will be several implementations.
+
+exec:::
++
+Executes a script as it was done so far. Passing the payload as argument will go away in favour of pipes.
+
+FastCGI:::
++
+Delegates to a CGI server.
