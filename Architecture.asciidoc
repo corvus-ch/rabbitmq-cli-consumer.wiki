@@ -18,7 +18,7 @@ The sources with precedence will be:
 
 Logger::
 +
-Provides logging services to all other components. It will be an implementation of https://github.com/go-logr/logr.
+Provides logging services to all other components. It will be an implementation of github.com/bketelsen/logr.
 +
 By default, errors will be written to `STDERR` and informational stuff to `STDOUT` in the https://brandur.org/logfmt[logfmt] format.
 +
